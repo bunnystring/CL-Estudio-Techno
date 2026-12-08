@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dsp/target/
+src-tauri/target/
+src-tauri/gen/
+public/dsp/
+*.log
+.DS_Store
