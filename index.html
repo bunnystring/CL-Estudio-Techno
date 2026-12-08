@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estudio Techno</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <h1>Estudio Techno</h1>
+  <div class="tp">
+    <button class="btn play" id="play" aria-label="Reproducir"></button>
+    <div class="seg" role="group" aria-label="Modo"><button id="mPat" class="on">Patrón</button><button id="mSong">Canción</button></div>
+    <div class="bpm"><button class="btn sm" id="bD" aria-label="Bajar tempo">−</button><label><input id="bpm" type="number" min="80" max="190" step="1" value="132" aria-label="Tempo"><span>BPM</span></label><button class="btn sm" id="bU" aria-label="Subir tempo">+</button></div>
+    <div class="kw" style="--c:var(--ink)" id="swW"></div>
+    <div class="pos" id="pos"><b>Compás 1</b>Paso 1</div>
+    <div class="vu h" title="Nivel master"><i id="vuM"></i></div>
+  </div>
+  <div class="io">
+    <button class="btn" id="undo">Deshacer</button><button class="btn" id="redo">Rehacer</button>
+    <button class="btn" id="rec">Grabar en vivo</button>
+    <button class="btn hi" id="exp">Exportar WAV</button>
+    <button class="btn" id="sv">Guardar proyecto</button>
+    <label class="btn">Abrir<input type="file" id="op" accept=".json,application/json"></label>
+    <button class="btn" id="nw">Cargar demo</button>
+  </div>
+</header>
+
+<section class="bank" aria-label="Banco de patrones">
+  <div class="pats" id="pats"></div>
+  <div class="pa">
+    <input id="pname" aria-label="Nombre del patrón" maxlength="16">
+    <button class="btn" id="cp">Copiar</button><button class="btn" id="ps">Pegar</button><button class="btn" id="cl">Limpiar</button><button class="btn" id="rnd">Aleatorio</button>
+  </div>
+</section>
+
+<nav class="tabs" id="tabs">
+  <button data-t="dr" class="on" style="--tc:var(--dr)">Batería</button>
+  <button data-t="ac" style="--tc:var(--ac)">Bajo acid</button>
+  <button data-t="sy" style="--tc:var(--sy)">Sinte</button>
+  <button data-t="mx">Mezclador</button>
+  <button data-t="sg">Canción</button>
+  <button data-t="dk" style="--tc:var(--dk)">Deck DJ</button>
+</nav>
+
+<section class="panel on" id="dr" style="--c:var(--dr)">
+  <div class="ph"><h2>Caja de ritmos</h2><p>Toca un paso para encenderlo, otra vez para acentuarlo y una tercera para apagarlo. Toca el nombre de un sonido para escucharlo.</p></div>
+  <div id="drG"></div>
+</section>
+
+<section class="panel" id="ac" style="--c:var(--ac)">
+  <div class="ph"><h2>Bajo acid</h2><p>Una nota por paso. Acento sube el volumen y abre el filtro; slide liga la nota con la siguiente, como en una 303.</p></div>
+  <div class="kr" id="acK"></div>
+  <div class="roll" id="acR"></div>
+</section>
+
+<section class="panel" id="sy" style="--c:var(--sy)">
+  <div class="ph"><h2>Sintetizador</h2><p>Varias notas por paso forman acordes. La duración se guarda en cada patrón: larga para pads, corta para stabs.</p></div>
+  <div class="kr" id="syK"></div>
+  <div class="roll" id="syR"></div>
+</section>
+
+<section class="panel" id="mx">
+  <div class="ph"><h2>Mezclador</h2><p>El sidechain baja el canal con cada golpe de bombo. Los envíos van a delay, reverb y flanger compartidos.</p></div>
+  <div class="mix" id="mixG"></div>
+</section>
+
+<section class="panel" id="sg">
+  <div class="ph"><h2>Arreglo de la canción</h2><p>Elige un patrón en el banco y pinta compases en cada pista. Tocar una celda con el mismo número la vacía. Toca un número de compás para empezar desde ahí.</p>
+    <label class="fld">Compases<input id="slen" class="sel" type="number" min="4" max="64" step="1" style="width:6em;font-size:16px"></label>
+    <button class="btn" id="sclr">Vaciar canción</button>
+  </div>
+  <div class="song"><div class="sg" id="sgG"></div></div>
+</section>
+
+<section class="panel" id="dk">
+  <div class="ph"><h2>Deck DJ</h2><p>Opcional: carga un MP3 o WAV para mezclarlo encima de tu producción. Con Sync sigue el tempo del proyecto y entra a tiempo.</p></div>
+  <div class="dkw">
+    <div class="dkr"><label class="btn">Cargar pista<input type="file" id="dkF" accept="audio/*"></label><div><b id="dkT">Sin pista</b><div class="mute-t" id="dkS">Arrastra un archivo aquí o usa Cargar pista</div></div></div>
+    <div class="wv" id="dkW"><canvas id="dkC"></canvas></div>
+    <div class="dkr">
+      <button class="btn play" id="dkP" aria-label="Reproducir deck"></button>
+      <button class="btn" id="dkCue">Al inicio</button>
+      <button class="btn on" id="dkSync">Sync</button>
+      <div><span class="big" id="dkB">—</span> <span class="mute-t">BPM</span></div>
+      <label class="fld">BPM original<span style="display:flex;gap:4px"><input id="dkO" class="sel" type="number" min="60" max="200" step="0.01" style="width:6.5em;font-size:16px"><button class="btn sm" id="dkH">½</button><button class="btn sm" id="dkX">×2</button></span></label>
+      <label class="fld">Tempo sin sync <output id="dkPv">0.0%</output><input type="range" class="hr" id="dkPi" min="-10" max="10" step="0.05" value="0"></label>
+      <div style="display:flex;gap:4px"><button class="btn sm" id="dkN1" aria-label="Frenar">‹</button><button class="btn sm" id="dkN2" aria-label="Empujar">›</button></div>
+    </div>
+  </div>
+</section>
+
+<p class="note">Atajos: barra espaciadora para reproducir o parar, teclas 1 a 8 para elegir patrón, Ctrl+Z para deshacer. Todo el sonido se sintetiza en tu navegador; el proyecto se guarda solo en este navegador y con Guardar proyecto puedes llevártelo como archivo. </p>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

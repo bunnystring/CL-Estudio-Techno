@@ -1,0 +1,22 @@
+{
+  "name": "estudio-techno",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Estudio para producir techno: caja de ritmos, acid 303, sinte, mezclador, arreglo y exportación WAV",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build:dsp && vite",
+    "build": "npm run build:dsp && tsc --noEmit && vite build",
+    "build:dsp": "cargo build --release --target wasm32-unknown-unknown --manifest-path dsp/Cargo.toml && node scripts/copy-wasm.mjs",
+    "test": "vitest run",
+    "test:dsp": "cargo test --manifest-path dsp/Cargo.toml",
+    "typecheck": "tsc --noEmit",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.0",
+    "typescript": "^5.9.0",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}
